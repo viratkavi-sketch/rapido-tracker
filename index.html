@@ -12,7 +12,7 @@
 :root{
   --orange:#ff5a00;--bg:#0c0c0c;--card:#181818;
   --border:#2a2a2a;--text:#f0ede6;--muted:#888;
-  --green:#3ecf6e;--red:#ff5252;--blue:#5baaff;--yellow:#ffc94a;
+  --green:#3ecf6e;--red:#ff5252;--blue:#5baaff;--yellow:#ffc94a;--purple:#cc88ff;
 }
 html,body{background:var(--bg);color:var(--text);font-family:sans-serif;overflow-x:hidden}
 body{padding-bottom:90px}
@@ -29,56 +29,65 @@ body{padding-bottom:90px}
 .page.active{display:block}
 
 .card{background:var(--card);border-radius:16px;padding:15px;margin-bottom:12px;border:1px solid var(--border)}
-.card-title{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.ctitle{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
 
-input[type=number],input[type=text],input[type=date],select{
+input[type=number],input[type=text],input[type=date]{
   width:100%;padding:10px 13px;background:#111;border:1.5px solid var(--border);
-  border-radius:10px;color:var(--text);font-size:15px;outline:none;
-  -webkit-appearance:none;font-family:sans-serif;
+  border-radius:10px;color:var(--text);font-size:15px;outline:none;-webkit-appearance:none;font-family:sans-serif;
 }
-input:focus,select:focus{border-color:var(--orange)}
+input:focus{border-color:var(--orange)}
 
 .three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
-.field-label{font-size:10px;color:#aaa;display:block;margin-bottom:4px}
-.field-label input{font-size:14px;font-weight:700;text-align:center;padding:9px 6px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.flbl{font-size:10px;color:#aaa;display:block;margin-bottom:4px}
+.finput{font-size:14px!important;font-weight:700!important;text-align:center;padding:9px 6px!important}
 
 .preview-box{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#111;border-radius:8px;border:1px solid var(--border);margin-bottom:4px}
-.preview-label{font-size:12px;color:var(--muted)}
 .preview-val{font-size:20px;font-weight:900;color:var(--green)}
 .tip-note{font-size:11px;color:var(--yellow);text-align:right;min-height:16px;margin-bottom:8px}
-
-.add-btn-full{width:100%;padding:13px;border:1.5px solid #444;border-radius:10px;color:#ccc;font-size:14px;font-weight:600;cursor:pointer;background:transparent;letter-spacing:.5px}
+.add-btn-full{width:100%;padding:13px;border:1.5px solid #444;border-radius:10px;color:#ccc;font-size:14px;font-weight:600;cursor:pointer;background:transparent}
 
 .ride-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#111;border-radius:8px;margin-bottom:6px;border:1px solid #222}
 .ride-num{font-size:10px;color:var(--muted)}
 .ride-detail{font-size:12px;color:#ccc;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
-.ride-profit{font-size:18px;font-weight:900;color:var(--green)}
 .del-btn{background:none;border:none;color:#555;font-size:16px;cursor:pointer;padding:4px 6px}
 
-.summary-box{border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid #1e5c30;background:linear-gradient(135deg,#0d2a18,#152b1a)}
+.sum-box{border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid #1e5c30;background:linear-gradient(135deg,#0d2a18,#152b1a)}
+.sum-box.loss{border-color:#5c1e1e;background:linear-gradient(135deg,#2a0d0d,#2b1515)}
 .sum-row{display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px}
 .divider{height:1px;background:rgba(255,255,255,.1);margin:10px 0}
 .net-row{display:flex;justify-content:space-between;align-items:center}
-.net-label{font-size:15px;font-weight:700;color:#ccc}
 .net-val{font-size:34px;font-weight:900;color:var(--green)}
 .net-val.neg{color:var(--red)}
 .per-ride{font-size:11px;color:var(--muted);margin-top:6px}
 
-.save-btn{width:100%;padding:14px;border:none;border-radius:12px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#ff5a00,#e04400);letter-spacing:1px}
+.save-btn{width:100%;padding:14px;border:none;border-radius:12px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#ff5a00,#e04400)}
 .save-btn.saved{background:linear-gradient(135deg,#1a7a3a,#156030)}
 
-.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
-.stat-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.stat-box{background:var(--card);border-radius:12px;padding:11px 8px;text-align:center;border:1px solid var(--border)}
-.stat-val{font-size:17px;font-weight:900}
-.stat-lbl{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+/* HISTORY STATS */
+.sg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sbox{background:var(--card);border-radius:12px;padding:11px 8px;text-align:center;border:1px solid var(--border)}
+.sval{font-size:16px;font-weight:900}
+.slbl{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
 
+/* TARGET / PROJECTION CARD */
+.target-card{border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #333;background:#141414}
+.target-title{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.progress-wrap{background:#222;border-radius:8px;height:10px;margin:8px 0 4px;overflow:hidden}
+.progress-bar{height:10px;border-radius:8px;transition:width .5s}
+.on-track{color:var(--green);font-weight:700;font-size:13px}
+.off-track{color:var(--red);font-weight:700;font-size:13px}
+.proj-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+
+/* HISTORY ENTRIES */
 .hist-entry{background:var(--card);border-radius:14px;padding:13px;margin-bottom:9px;border:1px solid var(--border)}
 .hist-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .hist-date{font-size:14px;font-weight:700}
 .hist-net{font-size:22px;font-weight:900}
-.hist-meta{display:flex;gap:10px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.hist-meta{display:flex;gap:8px;font-size:11px;color:var(--muted);flex-wrap:wrap}
 
+/* SETTINGS */
 .ded-item{background:var(--card);border-radius:12px;padding:12px;margin-bottom:9px;border:1px solid var(--border)}
 .ded-item.off{opacity:.45}
 .ded-top{display:flex;justify-content:space-between;align-items:center}
@@ -87,20 +96,18 @@ input:focus,select:focus{border-color:var(--orange)}
 .ded-actions{display:flex;gap:8px;align-items:center}
 .edit-btn{background:#2a2a2a;border:none;color:#aaa;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}
 .toggle{width:42px;height:24px;border-radius:12px;cursor:pointer;position:relative;border:none;transition:background .2s}
-.toggle.on{background:var(--orange)}
-.toggle.off{background:#333}
+.toggle.on{background:var(--orange)}.toggle.off{background:#333}
 .toggle-dot{position:absolute;top:4px;width:16px;height:16px;border-radius:8px;background:#fff;transition:left .2s}
-.toggle.on .toggle-dot{left:22px}
-.toggle.off .toggle-dot{left:4px}
+.toggle.on .toggle-dot{left:22px}.toggle.off .toggle-dot{left:4px}
 .edit-panel{margin-top:10px;display:flex;gap:8px}
 .edit-panel input{flex:1;font-size:13px;padding:8px 10px}
 .del-red{background:#3a1a1a;border:none;color:var(--red);border-radius:8px;padding:8px 12px;cursor:pointer}
 .add-card{background:var(--card);border-radius:12px;padding:14px;margin-top:14px;border:1.5px dashed #333}
 .add-row{display:flex;gap:8px;margin-top:8px}
 .add-go{background:var(--orange);border:none;color:#fff;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:13px}
-
 .empty{text-align:center;color:#444;padding:50px 20px;font-size:14px}
 .hint-box{background:#111a11;border:1px solid #2a3a2a;border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:11px;color:#88bb88;line-height:1.6}
+.info-box{background:#111a2a;border:1px solid #1e3050;border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:11px;color:#7aaacc;line-height:1.6}
 </style>
 </head>
 <body>
@@ -116,53 +123,72 @@ input:focus,select:focus{border-color:var(--orange)}
   <button class="tab" id="tab-settings" onclick="showTab('settings')">⚙️ Settings</button>
 </div>
 
-<!-- TODAY -->
+<!-- TODAY PAGE -->
 <div id="page-today" class="page active">
+
+  <!-- Date -->
   <div class="card">
-    <div class="card-title">Select Date</div>
+    <div class="ctitle">Select Date</div>
     <input type="date" id="sel-date" onchange="onDateChange()">
     <div id="date-label" style="font-size:12px;color:var(--muted);margin-top:6px"></div>
   </div>
 
+  <!-- Ride Entry -->
   <div class="card">
-    <div class="card-title">Add a Ride Entry</div>
+    <div class="ctitle">Add a Ride Entry</div>
     <div class="hint-box">
-      💡 Tips is <b style="color:#ffc94a">part of Client Paid</b> — enter it separately to track monthly tips.<br>
+      💡 Tips is <b style="color:#ffc94a">part of Client Paid</b> — enter separately to track monthly tips.<br>
       Example: Client Paid ₹150 · Tips ₹10 · Rapido Cut ₹40 → Profit = <b style="color:#3ecf6e">₹110</b>
     </div>
     <div class="three-col">
       <div>
-        <span class="field-label">💰 Client Paid (₹)</span>
-        <input type="number" id="r-total" placeholder="150">
+        <span class="flbl">💰 Client Paid (₹)</span>
+        <input type="number" id="r-total" placeholder="150" class="finput">
       </div>
       <div>
-        <span class="field-label">🎁 Tips (₹)</span>
-        <input type="number" id="r-tips" placeholder="10">
+        <span class="flbl">🎁 Tips (₹)</span>
+        <input type="number" id="r-tips" placeholder="10" class="finput">
       </div>
       <div>
-        <span class="field-label">📉 Rapido Cut (₹)</span>
-        <input type="number" id="r-charge" placeholder="40">
+        <span class="flbl">📉 Rapido Cut (₹)</span>
+        <input type="number" id="r-charge" placeholder="40" class="finput">
       </div>
     </div>
     <div class="preview-box">
-      <span class="preview-label">Your Profit this ride</span>
+      <span style="font-size:12px;color:var(--muted)">Your Profit this ride</span>
       <span class="preview-val" id="ride-preview">₹0</span>
     </div>
     <div class="tip-note" id="tip-note"></div>
     <button class="add-btn-full" onclick="addRide()">➕ Add This Ride</button>
   </div>
 
+  <!-- Rides List -->
   <div class="card" id="rides-card" style="display:none">
-    <div class="card-title" id="rides-title">RIDES ADDED</div>
+    <div class="ctitle" id="rides-title">RIDES ADDED</div>
     <div id="rides-list"></div>
   </div>
 
+  <!-- Fuel & Service (INFO ONLY) -->
   <div class="card">
-    <div class="card-title">Daily Fixed Deductions <span style="color:#555;font-size:9px;letter-spacing:0">(optional — set in Settings)</span></div>
-    <div id="fixed-preview"></div>
+    <div class="ctitle">Today's Expenses <span style="color:#555;font-size:9px;letter-spacing:0">(info only — not deducted from profit)</span></div>
+    <div class="info-box">
+      ℹ️ Enter fuel & service cost just to track monthly spending. This will NOT reduce your profit.
+    </div>
+    <div class="two-col">
+      <div>
+        <span class="flbl">⛽ Fuel Cost (₹)</span>
+        <input type="number" id="d-fuel" placeholder="0" class="finput">
+      </div>
+      <div>
+        <span class="flbl">🔧 Service Cost (₹)</span>
+        <input type="number" id="d-service" placeholder="0" class="finput">
+      </div>
+    </div>
+    <div id="other-expenses-list"></div>
   </div>
 
-  <div class="summary-box" id="summary-box">
+  <!-- Day Summary -->
+  <div class="sum-box" id="summary-box">
     <div class="sum-row">
       <span style="color:#aaa">Total Client Paid</span>
       <span id="s-paid" style="font-weight:600">₹0</span>
@@ -175,13 +201,9 @@ input:focus,select:focus{border-color:var(--orange)}
       <span style="color:#aaa">📉 Rapido Cut</span>
       <span id="s-cut" style="color:var(--red);font-weight:600">-₹0</span>
     </div>
-    <div class="sum-row">
-      <span style="color:#aaa">⛽ Fixed Expenses</span>
-      <span id="s-fixed" style="color:var(--red);font-weight:600">-₹0</span>
-    </div>
     <div class="divider"></div>
     <div class="net-row">
-      <span class="net-label">Net Profit</span>
+      <span style="font-size:15px;font-weight:700;color:#ccc">Net Profit</span>
       <span class="net-val" id="s-net">₹0</span>
     </div>
     <div class="per-ride" id="s-per-ride"></div>
@@ -190,90 +212,110 @@ input:focus,select:focus{border-color:var(--orange)}
   <button class="save-btn" id="save-btn" onclick="saveDay()">💾 Save This Day</button>
 </div>
 
-<!-- HISTORY -->
+<!-- HISTORY PAGE -->
 <div id="page-history" class="page">
 
-  <!-- Month Selector -->
+  <!-- Month Nav -->
   <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
     <button onclick="changeMonth(-1)" style="background:#1a1a1a;border:1px solid var(--border);color:#ccc;border-radius:10px;padding:8px 14px;font-size:18px;cursor:pointer">‹</button>
-    <div style="flex:1;text-align:center;background:#1a1a1a;border:1px solid var(--border);border-radius:10px;padding:9px;font-size:15px;font-weight:700" id="month-label">June 2026</div>
+    <div style="flex:1;text-align:center;background:#1a1a1a;border:1px solid var(--border);border-radius:10px;padding:9px;font-size:15px;font-weight:700" id="month-label">-</div>
     <button onclick="changeMonth(1)" style="background:#1a1a1a;border:1px solid var(--border);color:#ccc;border-radius:10px;padding:8px 14px;font-size:18px;cursor:pointer">›</button>
   </div>
 
+  <!-- Target & Projection Card -->
+  <div class="target-card" id="target-card">
+    <div class="target-title">🎯 Monthly Target — ₹6,000 (20 working days)</div>
+    <div class="proj-row">
+      <span style="color:#aaa">Earned so far</span>
+      <span id="t-earned" style="font-weight:700;color:var(--green)">₹0</span>
+    </div>
+    <div class="proj-row">
+      <span style="color:#aaa">Days worked</span>
+      <span id="t-days" style="font-weight:600">0 / 20</span>
+    </div>
+    <div class="proj-row">
+      <span style="color:#aaa">Projected month total</span>
+      <span id="t-proj" style="font-weight:700">₹0</span>
+    </div>
+    <div class="proj-row">
+      <span style="color:#aaa">Need per remaining day</span>
+      <span id="t-need" style="font-weight:600">₹0</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="t-bar" style="width:0%;background:var(--green)"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:10px;color:#555;margin-bottom:8px">
+      <span>₹0</span><span>₹6,000</span>
+    </div>
+    <div id="t-status" class="on-track">✅ On Track</div>
+  </div>
+
   <!-- Month Stats -->
-  <div class="stat-grid">
-    <div class="stat-box">
-      <div class="stat-val" id="h-profit" style="color:var(--green)">₹0</div>
-      <div class="stat-lbl">Month Profit</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val" id="h-rides" style="color:var(--orange)">0</div>
-      <div class="stat-lbl">Total Rides</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val" id="h-days" style="color:var(--blue)">0</div>
-      <div class="stat-lbl">Days Worked</div>
-    </div>
+  <div class="sg3">
+    <div class="sbox"><div class="sval" id="h-profit" style="color:var(--green)">₹0</div><div class="slbl">Month Profit</div></div>
+    <div class="sbox"><div class="sval" id="h-rides" style="color:var(--orange)">0</div><div class="slbl">Total Rides</div></div>
+    <div class="sbox"><div class="sval" id="h-days" style="color:var(--blue)">0</div><div class="slbl">Days Worked</div></div>
   </div>
-  <div class="stat-grid2">
-    <div class="stat-box">
-      <div class="stat-val" id="h-tips" style="color:var(--yellow)">₹0</div>
-      <div class="stat-lbl">🎁 Total Tips</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val" id="h-cuts" style="color:var(--red)">₹0</div>
-      <div class="stat-lbl">📉 Rapido Cut</div>
-    </div>
+  <div class="sg2">
+    <div class="sbox"><div class="sval" id="h-tips" style="color:var(--yellow)">₹0</div><div class="slbl">🎁 Total Tips</div></div>
+    <div class="sbox"><div class="sval" id="h-cuts" style="color:var(--red)">₹0</div><div class="slbl">📉 Rapido Cut</div></div>
   </div>
-  <div class="stat-grid2" style="margin-bottom:14px">
-    <div class="stat-box">
-      <div class="stat-val" id="h-avg" style="color:var(--blue)">₹0</div>
-      <div class="stat-lbl">Daily Avg Profit</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val" id="h-avgride" style="color:#cc88ff">₹0</div>
-      <div class="stat-lbl">Avg Per Ride</div>
-    </div>
+  <div class="sg2">
+    <div class="sbox"><div class="sval" id="h-fuel" style="color:#aaa">₹0</div><div class="slbl">⛽ Fuel Spent</div></div>
+    <div class="sbox"><div class="sval" id="h-service" style="color:#aaa">₹0</div><div class="slbl">🔧 Service Cost</div></div>
+  </div>
+  <div class="sg2">
+    <div class="sbox"><div class="sval" id="h-avg" style="color:var(--blue)">₹0</div><div class="slbl">Daily Avg</div></div>
+    <div class="sbox"><div class="sval" id="h-avgride" style="color:var(--purple)">₹0</div><div class="slbl">Avg Per Ride</div></div>
   </div>
 
   <div id="hist-list"></div>
 </div>
 
-<!-- SETTINGS -->
+<!-- SETTINGS PAGE -->
 <div id="page-settings" class="page">
-  <div class="card-title" style="padding:0 0 8px">Fixed Daily Deductions</div>
-  <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Fuel, bike service etc. Deducted once per day.</div>
+  <div class="ctitle" style="padding:0 0 8px">Monthly Target</div>
+  <div class="card" style="margin-bottom:16px">
+    <span class="flbl">🎯 Target Amount (₹) — default 6000</span>
+    <input type="number" id="set-target" placeholder="6000" onchange="saveTarget()">
+    <div style="font-size:11px;color:var(--muted);margin-top:6px">Based on 20 working days per month</div>
+  </div>
+
+  <div class="ctitle" style="padding:0 0 8px">Extra Daily Expense Labels</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Fuel and Service are built-in. Add more expense types if needed.</div>
   <div id="ded-list"></div>
   <div class="add-card">
-    <div style="font-size:10px;color:var(--muted);margin-bottom:10px;letter-spacing:1.5px;text-transform:uppercase">+ Add Deduction</div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:10px;letter-spacing:1.5px;text-transform:uppercase">+ Add Expense Type</div>
     <input type="text" id="new-label" placeholder="e.g. Parking fee" style="margin-bottom:8px">
     <div class="add-row">
-      <input type="number" id="new-value" placeholder="Amount ₹">
-      <button class="add-go" onclick="addDeduction()">Add</button>
+      <button class="add-go" onclick="addExpenseType()">Add</button>
     </div>
   </div>
 </div>
 
 <script>
-var STORE_KEY = 'rapido_v4';
+var STORE_KEY = 'rapido_v5';
+var WORKING_DAYS = 20;
 var state = {
-  deductions: [
-    {id:1, label:'Fuel Cost', value:150, active:false},
-    {id:2, label:'Bike Service (daily share)', value:30, active:false},
-    {id:3, label:'Other Expenses', value:0, active:false}
-  ],
+  target: 6000,
+  extraExpenseTypes: [],
   history: {}
 };
 var currentRides = [];
+var currentFuel = 0;
+var currentService = 0;
+var currentExtras = {};
 var editOpenId = null;
+var currentMonthOffset = 0;
 
-// Load saved data
+// Load
 try {
   var raw = localStorage.getItem(STORE_KEY);
   if (raw) {
-    var saved = JSON.parse(raw);
-    if (saved.deductions) state.deductions = saved.deductions;
-    if (saved.history) state.history = saved.history;
+    var sv = JSON.parse(raw);
+    if (sv.target) state.target = sv.target;
+    if (sv.extraExpenseTypes) state.extraExpenseTypes = sv.extraExpenseTypes;
+    if (sv.history) state.history = sv.history;
   }
 } catch(e) {}
 
@@ -283,344 +325,278 @@ function persist() {
 
 function todayKey() {
   var d = new Date();
-  var mm = d.getMonth() + 1;
-  var dd = d.getDate();
-  return d.getFullYear() + '-' + (mm < 10 ? '0'+mm : mm) + '-' + (dd < 10 ? '0'+dd : dd);
+  var mm = d.getMonth()+1; var dd = d.getDate();
+  return d.getFullYear()+'-'+(mm<10?'0'+mm:mm)+'-'+(dd<10?'0'+dd:dd);
 }
 
 function fmtDate(k) {
-  var d = new Date(k + 'T00:00:00');
-  return d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+  var d = new Date(k+'T00:00:00');
+  return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 }
 
-function getVal(id) {
-  return parseFloat(document.getElementById(id).value) || 0;
-}
+function gv(id) { return parseFloat(document.getElementById(id).value)||0; }
 
-// ---- TABS ----
+// TABS
 function showTab(t) {
-  ['today','history','settings'].forEach(function(name) {
-    document.getElementById('page-' + name).className = 'page' + (name === t ? ' active' : '');
-    document.getElementById('tab-' + name).className = 'tab' + (name === t ? ' active' : '');
+  ['today','history','settings'].forEach(function(n) {
+    document.getElementById('page-'+n).className = 'page'+(n===t?' active':'');
+    document.getElementById('tab-'+n).className = 'tab'+(n===t?' active':'');
   });
-  if (t === 'history') renderHistory();
-  if (t === 'settings') renderSettings();
+  if (t==='history') renderHistory();
+  if (t==='settings') { renderSettings(); document.getElementById('set-target').value = state.target; }
 }
 
-// ---- RIDE PREVIEW ----
+// RIDE PREVIEW
 function calcPreview() {
-  var paid = getVal('r-total');
-  var tips = getVal('r-tips');
-  var cut = getVal('r-charge');
+  var paid = gv('r-total'), cut = gv('r-charge'), tips = gv('r-tips');
   var profit = paid - cut;
   var el = document.getElementById('ride-preview');
-  el.textContent = '₹' + profit;
-  el.style.color = profit >= 0 ? 'var(--green)' : 'var(--red)';
-  var note = document.getElementById('tip-note');
-  note.textContent = tips > 0 ? '🎁 Includes ₹' + tips + ' tip (tracked separately)' : '';
+  el.textContent = '₹'+profit;
+  el.style.color = profit>=0 ? 'var(--green)' : 'var(--red)';
+  document.getElementById('tip-note').textContent = tips>0 ? '🎁 Includes ₹'+tips+' tip (tracked separately)' : '';
 }
 
-// ---- ADD RIDE ----
+// ADD RIDE
 function addRide() {
-  var paid = getVal('r-total');
-  var tips = getVal('r-tips');
-  var cut = getVal('r-charge');
+  var paid = gv('r-total'), tips = gv('r-tips'), cut = gv('r-charge');
   if (!paid) { alert('Please enter Client Paid amount!'); return; }
-  currentRides.push({id: Date.now(), paid: paid, tips: tips, cut: cut, profit: paid - cut});
-  document.getElementById('r-total').value = '';
-  document.getElementById('r-tips').value = '';
-  document.getElementById('r-charge').value = '';
-  document.getElementById('ride-preview').textContent = '₹0';
-  document.getElementById('ride-preview').style.color = 'var(--green)';
-  document.getElementById('tip-note').textContent = '';
+  currentRides.push({id:Date.now(), paid:paid, tips:tips, cut:cut, profit:paid-cut});
+  document.getElementById('r-total').value='';
+  document.getElementById('r-tips').value='';
+  document.getElementById('r-charge').value='';
+  document.getElementById('ride-preview').textContent='₹0';
+  document.getElementById('ride-preview').style.color='var(--green)';
+  document.getElementById('tip-note').textContent='';
   renderRidesList();
   renderSummary();
 }
 
 function deleteRide(id) {
-  currentRides = currentRides.filter(function(r) { return r.id !== id; });
-  renderRidesList();
-  renderSummary();
+  currentRides = currentRides.filter(function(r){return r.id!==id;});
+  renderRidesList(); renderSummary();
 }
 
 function renderRidesList() {
   var card = document.getElementById('rides-card');
-  var list = document.getElementById('rides-list');
-  var title = document.getElementById('rides-title');
-  if (currentRides.length === 0) { card.style.display = 'none'; return; }
-  card.style.display = 'block';
-  title.textContent = currentRides.length + ' RIDE' + (currentRides.length > 1 ? 'S' : '') + ' ADDED';
-  var html = '';
-  for (var i = 0; i < currentRides.length; i++) {
-    var r = currentRides[i];
-    var color = r.profit >= 0 ? 'var(--green)' : 'var(--red)';
-    var tipSpan = r.tips > 0 ? '<span style="color:var(--yellow)">🎁 ₹' + r.tips + '</span>' : '';
-    html += '<div class="ride-item">'
-      + '<div>'
-      + '<div class="ride-num">Ride ' + (i+1) + '</div>'
-      + '<div class="ride-detail">'
-      + '<span>💰 ₹' + r.paid + '</span>'
-      + tipSpan
-      + '<span style="color:var(--red)">📉 ₹' + r.cut + '</span>'
-      + '</div>'
-      + '</div>'
-      + '<div style="display:flex;align-items:center;gap:8px">'
-      + '<div style="text-align:right"><div class="ride-profit" style="color:' + color + '">₹' + r.profit + '</div><div style="font-size:10px;color:#555">profit</div></div>'
-      + '<button class="del-btn" onclick="deleteRide(' + r.id + ')">✕</button>'
-      + '</div>'
-      + '</div>';
+  if (currentRides.length===0){card.style.display='none';return;}
+  card.style.display='block';
+  document.getElementById('rides-title').textContent = currentRides.length+' RIDE'+(currentRides.length>1?'S':'')+' ADDED';
+  var html='';
+  for (var i=0;i<currentRides.length;i++) {
+    var r=currentRides[i], col=r.profit>=0?'var(--green)':'var(--red)';
+    var tipSpan = r.tips>0 ? '<span style="color:var(--yellow)">🎁 ₹'+r.tips+'</span>' : '';
+    html+='<div class="ride-item">'
+      +'<div><div class="ride-num">Ride '+(i+1)+'</div>'
+      +'<div class="ride-detail"><span>💰 ₹'+r.paid+'</span>'+tipSpan+'<span style="color:var(--red)">📉 ₹'+r.cut+'</span></div></div>'
+      +'<div style="display:flex;align-items:center;gap:8px">'
+      +'<div style="text-align:right"><div style="font-size:18px;font-weight:900;color:'+col+'">₹'+r.profit+'</div>'
+      +'<div style="font-size:10px;color:#555">profit</div></div>'
+      +'<button class="del-btn" onclick="deleteRide('+r.id+')">✕</button></div></div>';
   }
-  list.innerHTML = html;
+  document.getElementById('rides-list').innerHTML = html;
 }
 
-// ---- SUMMARY ----
-function fixedTotal() {
-  var total = 0;
-  for (var i = 0; i < state.deductions.length; i++) {
-    if (state.deductions[i].active) total += state.deductions[i].value;
-  }
-  return total;
-}
-
+// SUMMARY
 function renderSummary() {
-  var totalPaid = 0, totalTips = 0, totalCut = 0;
-  for (var i = 0; i < currentRides.length; i++) {
-    totalPaid += currentRides[i].paid;
-    totalTips += currentRides[i].tips;
-    totalCut += currentRides[i].cut;
+  var totalPaid=0, totalTips=0, totalCut=0;
+  for (var i=0;i<currentRides.length;i++){
+    totalPaid+=currentRides[i].paid;
+    totalTips+=currentRides[i].tips;
+    totalCut+=currentRides[i].cut;
   }
-  var fixed = fixedTotal();
-  var net = totalPaid - totalCut - fixed;
-  document.getElementById('s-paid').textContent = '₹' + totalPaid;
-  document.getElementById('s-tips').textContent = '₹' + totalTips;
-  document.getElementById('s-cut').textContent = '-₹' + totalCut;
-  document.getElementById('s-fixed').textContent = '-₹' + fixed;
-  var netEl = document.getElementById('s-net');
-  netEl.textContent = '₹' + net;
-  netEl.className = 'net-val' + (net < 0 ? ' neg' : '');
-  var sb = document.getElementById('summary-box');
-  sb.style.borderColor = net < 0 ? '#5c1e1e' : '#1e5c30';
-  sb.style.background = net < 0 ? 'linear-gradient(135deg,#2a0d0d,#2b1515)' : 'linear-gradient(135deg,#0d2a18,#152b1a)';
-  var n = currentRides.length;
-  document.getElementById('s-per-ride').textContent = n > 0 ? '₹' + Math.round(net/n) + ' avg per ride · ' + n + ' rides' : '';
+  var net = totalPaid - totalCut;
+  document.getElementById('s-paid').textContent='₹'+totalPaid;
+  document.getElementById('s-tips').textContent='₹'+totalTips;
+  document.getElementById('s-cut').textContent='-₹'+totalCut;
+  document.getElementById('s-net').textContent='₹'+net;
+  document.getElementById('s-net').className='net-val'+(net<0?' neg':'');
+  var sb=document.getElementById('summary-box');
+  sb.className='sum-box'+(net<0?' loss':'');
+  var n=currentRides.length;
+  document.getElementById('s-per-ride').textContent = n>0?'₹'+Math.round(net/n)+' avg per ride · '+n+' rides':'';
 }
 
-function renderFixedPreview() {
-  var active = state.deductions.filter(function(d) { return d.active; });
-  var html = '';
-  if (active.length === 0) {
-    html = '<div style="color:#555;font-size:13px">No fixed deductions. Add in Settings.</div>';
-  } else {
-    for (var i = 0; i < active.length; i++) {
-      html += '<div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px">'
-        + '<span style="color:#ccc">' + active[i].label + '</span>'
-        + '<span style="color:var(--red);font-weight:600">-₹' + active[i].value + '</span>'
-        + '</div>';
-    }
-  }
-  document.getElementById('fixed-preview').innerHTML = html;
-}
-
-// ---- SAVE ----
+// SAVE DAY
 function saveDay() {
   var key = document.getElementById('sel-date').value;
-  if (!key) { alert('Please select a date!'); return; }
-  if (currentRides.length === 0) { alert('Please add at least one ride first!'); return; }
-  var totalPaid = 0, totalTips = 0, totalCut = 0;
-  for (var i = 0; i < currentRides.length; i++) {
-    totalPaid += currentRides[i].paid;
-    totalTips += currentRides[i].tips;
-    totalCut += currentRides[i].cut;
+  if (!key){alert('Please select a date!');return;}
+  if (currentRides.length===0){alert('Please add at least one ride!');return;}
+  var totalPaid=0, totalTips=0, totalCut=0;
+  for (var i=0;i<currentRides.length;i++){
+    totalPaid+=currentRides[i].paid;
+    totalTips+=currentRides[i].tips;
+    totalCut+=currentRides[i].cut;
   }
-  var fixed = fixedTotal();
-  var net = totalPaid - totalCut - fixed;
-  var rides = [];
-  for (var j = 0; j < currentRides.length; j++) rides.push(currentRides[j]);
-  state.history[key] = {
-    date: key,
-    rides: rides,
-    totalPaid: totalPaid,
-    totalTips: totalTips,
-    totalCut: totalCut,
-    fixed: fixed,
-    net: net,
-    count: currentRides.length
+  var fuel = gv('d-fuel'), service = gv('d-service');
+  var net = totalPaid - totalCut;
+  var rides=[]; for(var j=0;j<currentRides.length;j++) rides.push(currentRides[j]);
+  state.history[key]={
+    date:key, rides:rides, count:currentRides.length,
+    totalPaid:totalPaid, totalTips:totalTips, totalCut:totalCut,
+    fuel:fuel, service:service, net:net
   };
   persist();
-  var btn = document.getElementById('save-btn');
-  btn.textContent = '✅ Saved!';
-  btn.className = 'save-btn saved';
-  setTimeout(function() {
-    btn.textContent = '💾 Save This Day';
-    btn.className = 'save-btn';
-  }, 2500);
+  var btn=document.getElementById('save-btn');
+  btn.textContent='✅ Saved!'; btn.className='save-btn saved';
+  setTimeout(function(){btn.textContent='💾 Save This Day';btn.className='save-btn';},2500);
 }
 
-// ---- DATE CHANGE ----
+// DATE CHANGE
 function onDateChange() {
-  var key = document.getElementById('sel-date').value;
-  if (!key) return;
-  var lbl = document.getElementById('date-label');
-  lbl.textContent = key === todayKey() ? '📅 Today' : fmtDate(key);
+  var key=document.getElementById('sel-date').value;
+  if(!key) return;
+  document.getElementById('date-label').textContent = key===todayKey()?'📅 Today':fmtDate(key);
   if (state.history[key] && state.history[key].rides) {
     currentRides = state.history[key].rides.slice();
+    document.getElementById('d-fuel').value = state.history[key].fuel||'';
+    document.getElementById('d-service').value = state.history[key].service||'';
   } else {
-    currentRides = [];
+    currentRides=[];
+    document.getElementById('d-fuel').value='';
+    document.getElementById('d-service').value='';
   }
-  renderRidesList();
-  renderSummary();
+  renderRidesList(); renderSummary();
 }
 
-// ---- HISTORY ----
-var currentMonthOffset = 0; // 0 = current month, -1 = last month etc
-
+// MONTH HELPERS
 function getMonthKey(offset) {
-  var d = new Date();
-  d.setDate(1);
-  d.setMonth(d.getMonth() + offset);
-  var y = d.getFullYear();
-  var m = d.getMonth() + 1;
-  return y + '-' + (m < 10 ? '0'+m : m);
+  var d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+offset);
+  var m=d.getMonth()+1;
+  return d.getFullYear()+'-'+(m<10?'0'+m:m);
 }
-
 function getMonthLabel(offset) {
-  var d = new Date();
-  d.setDate(1);
-  d.setMonth(d.getMonth() + offset);
-  return d.toLocaleDateString('en-IN', {month:'long', year:'numeric'});
+  var d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+offset);
+  return d.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
 }
+function changeMonth(dir){currentMonthOffset+=dir;renderHistory();}
 
-function changeMonth(dir) {
-  currentMonthOffset += dir;
-  renderHistory();
-}
-
+// RENDER HISTORY
 function renderHistory() {
-  var monthKey = getMonthKey(currentMonthOffset);
-  document.getElementById('month-label').textContent = getMonthLabel(currentMonthOffset);
+  var monthKey=getMonthKey(currentMonthOffset);
+  document.getElementById('month-label').textContent=getMonthLabel(currentMonthOffset);
 
-  // Filter entries for selected month
-  var entries = [];
-  for (var k in state.history) {
-    if (k.indexOf(monthKey) === 0) entries.push(state.history[k]);
+  var entries=[];
+  for(var k in state.history){if(k.indexOf(monthKey)===0) entries.push(state.history[k]);}
+  entries.sort(function(a,b){return b.date>a.date?1:-1;});
+
+  var totalProfit=0,totalRides=0,totalTips=0,totalCuts=0,totalFuel=0,totalService=0;
+  for(var i=0;i<entries.length;i++){
+    totalProfit+=entries[i].net;
+    totalRides+=entries[i].count;
+    totalTips+=entries[i].totalTips||0;
+    totalCuts+=entries[i].totalCut||0;
+    totalFuel+=entries[i].fuel||0;
+    totalService+=entries[i].service||0;
   }
-  entries.sort(function(a,b) { return b.date > a.date ? 1 : -1; });
+  var days=entries.length;
+  var avgDay=days?Math.round(totalProfit/days):0;
+  var avgRide=totalRides?Math.round(totalProfit/totalRides):0;
 
-  var totalProfit = 0, totalRides = 0, totalTips = 0, totalCuts = 0;
-  for (var i = 0; i < entries.length; i++) {
-    totalProfit += entries[i].net;
-    totalRides += entries[i].count;
-    totalTips += entries[i].totalTips || 0;
-    totalCuts += entries[i].totalCut || 0;
-  }
-  var days = entries.length;
-  var avgDay = days ? Math.round(totalProfit / days) : 0;
-  var avgRide = totalRides ? Math.round(totalProfit / totalRides) : 0;
+  document.getElementById('h-profit').textContent='₹'+Math.round(totalProfit);
+  document.getElementById('h-rides').textContent=totalRides;
+  document.getElementById('h-days').textContent=days+' days';
+  document.getElementById('h-avg').textContent='₹'+avgDay;
+  document.getElementById('h-avgride').textContent='₹'+avgRide;
+  document.getElementById('h-tips').textContent='₹'+Math.round(totalTips);
+  document.getElementById('h-cuts').textContent='₹'+Math.round(totalCuts);
+  document.getElementById('h-fuel').textContent='₹'+Math.round(totalFuel);
+  document.getElementById('h-service').textContent='₹'+Math.round(totalService);
 
-  document.getElementById('h-profit').textContent = '₹' + Math.round(totalProfit);
-  document.getElementById('h-rides').textContent = totalRides;
-  document.getElementById('h-days').textContent = days + ' days';
-  document.getElementById('h-avg').textContent = '₹' + avgDay;
-  document.getElementById('h-avgride').textContent = '₹' + avgRide;
-  document.getElementById('h-tips').textContent = '₹' + Math.round(totalTips);
-  document.getElementById('h-cuts').textContent = '₹' + Math.round(totalCuts);
+  // TARGET & PROJECTION
+  var target = state.target || 6000;
+  var daysWorked = days;
+  var remaining = WORKING_DAYS - daysWorked;
+  if (remaining < 0) remaining = 0;
+  var projectedTotal = daysWorked>0 ? Math.round((totalProfit/daysWorked)*WORKING_DAYS) : 0;
+  var needPerDay = remaining>0 ? Math.round((target-totalProfit)/remaining) : 0;
+  var pct = Math.min(Math.round((totalProfit/target)*100),100);
+  var isCurrentMonth = currentMonthOffset===0;
 
-  var html = '';
-  if (entries.length === 0) {
-    html = '<div class="empty"><div style="font-size:40px;margin-bottom:12px">📅</div>No entries for this month.<br>Use ‹ to go to previous months.</div>';
+  document.getElementById('t-earned').textContent='₹'+Math.round(totalProfit);
+  document.getElementById('t-days').textContent=daysWorked+' / '+WORKING_DAYS;
+  document.getElementById('t-proj').textContent='₹'+projectedTotal;
+  document.getElementById('t-need').textContent = remaining>0 ? '₹'+needPerDay+' / day' : 'Month complete';
+  document.getElementById('t-bar').style.width=pct+'%';
+  document.getElementById('t-bar').style.background = pct>=100?'var(--green)':(pct>=60?'var(--yellow)':'var(--red)');
+
+  var statusEl=document.getElementById('t-status');
+  if (daysWorked===0) {
+    statusEl.textContent='📅 No rides this month yet';
+    statusEl.className='on-track';
+  } else if (projectedTotal>=target) {
+    statusEl.textContent='✅ On Track! Projected ₹'+projectedTotal+' vs target ₹'+target;
+    statusEl.className='on-track';
   } else {
-    for (var j = 0; j < entries.length; j++) {
-      var e = entries[j];
-      var col = e.net >= 0 ? 'var(--green)' : 'var(--red)';
-      html += '<div class="hist-entry">'
-        + '<div class="hist-top">'
-        + '<div class="hist-date">' + fmtDate(e.date) + '</div>'
-        + '<div class="hist-net" style="color:' + col + '">₹' + Math.round(e.net) + '</div>'
-        + '</div>'
-        + '<div class="hist-meta">'
-        + '<span>🛵 ' + e.count + ' rides</span>'
-        + '<span style="color:var(--yellow)">🎁 ₹' + Math.round(e.totalTips||0) + '</span>'
-        + '<span style="color:var(--red)">📉 ₹' + Math.round(e.totalCut||0) + '</span>'
-        + '<span style="color:#aaa">⛽ ₹' + Math.round(e.fixed||0) + '</span>'
-        + '</div>'
-        + '</div>';
+    var shortBy = target - projectedTotal;
+    statusEl.textContent='⚠️ Off Track — short by ₹'+shortBy+'. Need ₹'+needPerDay+'/day to recover.';
+    statusEl.className='off-track';
+  }
+
+  // Daily entries
+  var html='';
+  if (entries.length===0){
+    html='<div class="empty"><div style="font-size:40px;margin-bottom:12px">📅</div>No entries for this month.<br>Use ‹ to view previous months.</div>';
+  } else {
+    for(var j=0;j<entries.length;j++){
+      var e=entries[j], col=e.net>=0?'var(--green)':'var(--red)';
+      var fuelStr=e.fuel>0?'<span>⛽ ₹'+e.fuel+'</span>':'';
+      var svcStr=e.service>0?'<span>🔧 ₹'+e.service+'</span>':'';
+      html+='<div class="hist-entry">'
+        +'<div class="hist-top"><div class="hist-date">'+fmtDate(e.date)+'</div>'
+        +'<div class="hist-net" style="color:'+col+'">₹'+Math.round(e.net)+'</div></div>'
+        +'<div class="hist-meta">'
+        +'<span>🛵 '+e.count+' rides</span>'
+        +(e.totalTips>0?'<span style="color:var(--yellow)">🎁 ₹'+Math.round(e.totalTips||0)+'</span>':'')
+        +'<span style="color:var(--red)">📉 ₹'+Math.round(e.totalCut||0)+'</span>'
+        +fuelStr+svcStr
+        +'</div></div>';
     }
   }
-  document.getElementById('hist-list').innerHTML = html;
+  document.getElementById('hist-list').innerHTML=html;
 }
 
-// ---- SETTINGS ----
-function renderSettings() {
-  var html = '';
-  for (var i = 0; i < state.deductions.length; i++) {
-    var d = state.deductions[i];
-    var ep = editOpenId === d.id;
-    html += '<div class="ded-item' + (d.active ? '' : ' off') + '">'
-      + '<div class="ded-top">'
-      + '<div><div class="ded-name">' + d.label + '</div><div class="ded-sub">₹' + d.value + ' fixed daily</div></div>'
-      + '<div class="ded-actions">'
-      + '<button class="edit-btn" onclick="toggleEdit(' + d.id + ')">✏️</button>'
-      + '<button class="toggle ' + (d.active ? 'on' : 'off') + '" onclick="toggleDed(' + d.id + ')">'
-      + '<div class="toggle-dot"></div></button>'
-      + '</div></div>'
-      + (ep ? '<div class="edit-panel"><input type="number" value="' + d.value + '" onblur="updateDedVal(' + d.id + ',this.value)" placeholder="Amount"><button class="del-red" onclick="removeDed(' + d.id + ')">🗑</button></div>' : '')
-      + '</div>';
-  }
-  document.getElementById('ded-list').innerHTML = html;
-}
-
-function toggleEdit(id) {
-  editOpenId = editOpenId === id ? null : id;
-  renderSettings();
-}
-
-function toggleDed(id) {
-  for (var i = 0; i < state.deductions.length; i++) {
-    if (state.deductions[i].id === id) { state.deductions[i].active = !state.deductions[i].active; break; }
-  }
-  persist(); renderSettings(); renderFixedPreview(); renderSummary();
-}
-
-function updateDedVal(id, val) {
-  for (var i = 0; i < state.deductions.length; i++) {
-    if (state.deductions[i].id === id) { state.deductions[i].value = parseFloat(val) || 0; break; }
-  }
-  persist(); renderSettings(); renderFixedPreview(); renderSummary();
-}
-
-function removeDed(id) {
-  if (!confirm('Remove this deduction?')) return;
-  state.deductions = state.deductions.filter(function(d) { return d.id !== id; });
-  persist(); renderSettings(); renderFixedPreview(); renderSummary();
-}
-
-function addDeduction() {
-  var label = document.getElementById('new-label').value.trim();
-  var value = parseFloat(document.getElementById('new-value').value) || 0;
-  if (!label || !value) { alert('Enter label and amount.'); return; }
-  state.deductions.push({id: Date.now(), label: label, value: value, active: true});
+// SETTINGS
+function saveTarget() {
+  state.target = parseFloat(document.getElementById('set-target').value)||6000;
   persist();
-  document.getElementById('new-label').value = '';
-  document.getElementById('new-value').value = '';
-  renderSettings(); renderFixedPreview(); renderSummary();
 }
 
-// ---- INIT ----
-window.onload = function() {
-  // Set today's date
-  document.getElementById('sel-date').value = todayKey();
-  onDateChange();
-  renderFixedPreview();
-  renderSettings();
+function renderSettings() {
+  var html='';
+  for(var i=0;i<state.extraExpenseTypes.length;i++){
+    var d=state.extraExpenseTypes[i];
+    html+='<div class="ded-item"><div class="ded-top">'
+      +'<div><div class="ded-name">'+d.label+'</div></div>'
+      +'<button class="del-red" onclick="removeExpType('+d.id+')">🗑</button>'
+      +'</div></div>';
+  }
+  document.getElementById('ded-list').innerHTML=html;
+}
 
-  // Attach listeners to ride inputs
-  var ids = ['r-total', 'r-tips', 'r-charge'];
-  for (var i = 0; i < ids.length; i++) {
-    (function(id) {
-      var el = document.getElementById(id);
-      el.addEventListener('input', calcPreview);
-      el.addEventListener('change', calcPreview);
-      el.addEventListener('keyup', calcPreview);
+function removeExpType(id){
+  state.extraExpenseTypes=state.extraExpenseTypes.filter(function(d){return d.id!==id;});
+  persist(); renderSettings();
+}
+
+function addExpenseType(){
+  var label=document.getElementById('new-label').value.trim();
+  if(!label){alert('Enter a label.');return;}
+  state.extraExpenseTypes.push({id:Date.now(),label:label});
+  persist(); document.getElementById('new-label').value=''; renderSettings();
+}
+
+// INIT
+window.onload=function(){
+  document.getElementById('sel-date').value=todayKey();
+  onDateChange();
+  renderSettings();
+  var ids=['r-total','r-tips','r-charge'];
+  for(var i=0;i<ids.length;i++){
+    (function(id){
+      var el=document.getElementById(id);
+      el.addEventListener('input',calcPreview);
+      el.addEventListener('change',calcPreview);
+      el.addEventListener('keyup',calcPreview);
     })(ids[i]);
   }
 };
